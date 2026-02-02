@@ -1,0 +1,114 @@
+/* Lớp phủ mờ toàn màn hình */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Màu đen mờ 50% */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000; /* Đảm bảo nổi lên trên cùng */
+}
+
+/* Hộp thoại chính */
+.modal-container {
+  background-color: white;
+  width: 450px;
+  max-width: 90%;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Tiêu đề */
+.modal-title {
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #000;
+  text-align: center;
+}
+
+/* Phần body chứa input */
+.modal-body {
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Input box */
+.modal-input {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 16px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  outline: none;
+  transition: all 0.2s;
+  color: #555;
+}
+
+/* Trạng thái lỗi (Viền đỏ) */
+.modal-input--error {
+  border-color: #ff4d4f;
+  box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2); /* Hiệu ứng shadow đỏ nhẹ */
+}
+
+.modal-input--error::placeholder {
+  color: #bfbfbf;
+}
+
+/* Dòng chữ báo lỗi bên dưới */
+.modal-error-text {
+  color: #ff4d4f;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* Footer chứa nút bấm */
+.modal-footer {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* Button Styles */
+.btn {
+  padding: 10px 40px;
+  font-size: 16px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+/* Nút Create (Xanh) */
+.btn-primary {
+  background-color: #1890ff;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #40a9ff;
+}
+
+/* Nút Close (Xám nhạt) */
+.btn-secondary {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.btn-secondary:hover {
+  background-color: #e6e6e6;
+}
+
+/* Animation xuất hiện nhẹ (Optional) */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

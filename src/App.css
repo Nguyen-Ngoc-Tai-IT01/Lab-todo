@@ -1,38 +1,169 @@
-.App {
+/* Reset cơ bản */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f0f2f5; /* Màu nền nhẹ để nổi bật thẻ Todo */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Wrapper để căn giữa màn hình (tùy chọn) */
+.todo-wrapper {
+  display: flex;
+  justify-content: center;
+  padding-top: 50px;
+}
+
+/* Container chính */
+.todo-container {
+  background-color: #ffffff;
+  width: 500px;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Title */
+.todo-title {
   text-align: center;
+  color: #ff4d4f; /* Màu đỏ */
+  font-weight: 800;
+  font-size: 2rem;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Input Group */
+.todo-input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.todo-input {
+  flex: 1;
+  padding: 10px 15px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  outline: none;
+  font-size: 14px;
+  color: #555;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.todo-input:focus {
+  border-color: #40a9ff;
+}
+
+.btn {
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-create {
+  background-color: #1890ff; /* Xanh dương */
+  color: white;
+  padding: 0 20px;
+}
+
+.btn-create:hover {
+  background-color: #40a9ff;
+}
+
+/* Filter Buttons */
+.todo-filters {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 10px;
+}
+
+.btn-filter {
+  flex: 1;
+  background-color: white;
+  border: 1px solid #d9d9d9;
+  padding: 8px 0;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Trạng thái Active cho nút All (Màu xanh lá) */
+.btn-filter--active {
+  border-color: #52c41a;
+  color: #52c41a;
+  font-weight: 600;
+}
+
+/* Todo List Structure */
+.todo-list {
   display: flex;
   flex-direction: column;
+  gap: 10px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
+  background-color: #fff;
+}
+
+/* Item đang được chọn (Viền xanh dương bao quanh) - Giống "Do my homework" */
+.todo-item--selected {
+  border: 1px solid #1890ff;
+}
+
+.todo-text {
+  font-size: 16px;
+  color: #333;
+}
+
+/* Text bị gạch ngang */
+.todo-text--done {
+  text-decoration: line-through;
+  color: #bfbfbf;
+  font-style: italic;
+}
+
+/* Action Buttons (Delete/Edit) */
+.todo-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
   color: white;
+  font-size: 14px;
 }
 
-.App-link {
-  color: #61dafb;
+.btn-delete {
+  background-color: #ff4d4f; /* Đỏ */
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.btn-delete:hover {
+  background-color: #ff7875;
+}
+
+.btn-edit {
+  background-color: #1890ff; /* Xanh */
+}
+
+.btn-edit:hover {
+  background-color: #40a9ff;
 }
